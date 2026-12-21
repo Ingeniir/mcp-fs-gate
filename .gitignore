@@ -1,5 +1,7 @@
 /target
-
+config.toml
+*.log
+.env
 
 todo.txt
 todo.txt.*

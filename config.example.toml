@@ -1,0 +1,41 @@
+# mcp-fs-gate : exemple de configuration
+# Copier ce fichier en config.toml (ignoré par git), puis l'adapter.
+
+[server]
+# Toujours 127.0.0.1, jamais 0.0.0.0 : seul ngrok (en local) doit pouvoir se connecter.
+bind = "127.0.0.1:8787"
+path = "/mcp"
+# Nom de la variable d'environnement qui contient le token.
+# Le token lui-même n'est JAMAIS écrit dans ce fichier.
+token_env = "MCP_FS_GATE_TOKEN"
+
+[limits]
+max_read_bytes   = 1_048_576   # 1 Mo
+max_write_bytes  = 1_048_576   # 1 Mo
+max_list_entries = 1_000
+
+# Racines autorisées. L'IA ne voit que le nom virtuel ("projets/src/main.rs").
+# Utiliser des apostrophes : les antislashs Windows n'ont pas à être échappés.
+[[roots]]
+name      = "projets"
+path      = 'C:\Users\<toi>\Documents\projets'
+read_only = false
+
+[[roots]]
+name      = "notes"
+path      = 'C:\Users\<toi>\Documents\notes'
+read_only = true
+
+# Fichiers interdits, même à l'intérieur d'une racine (comparaison insensible à la casse).
+[deny]
+patterns = [".env", ".env.*", "*.pem", "*.key", "id_rsa*", ".git/**", ".ssh/**"]
+
+# Utilisé à partir de la v0.7. La corbeille doit être HORS des racines.
+[trash]
+dir            = 'C:\Users\<toi>\.mcp-fs-gate\trash'
+retention_days = 30
+
+# Utilisé à partir de la v0.8.
+[log]
+file  = 'C:\Users\<toi>\.mcp-fs-gate\audit.log'
+level = "info"
